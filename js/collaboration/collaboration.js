@@ -86,7 +86,7 @@ class Collaboration {
         socket.on("existing-cursor", (cursorArray) => {
             if (cursorArray.length > 1) {
                 cursorArray.forEach(({id}) => {
-                    const ID = id[0];
+                    const ID = id;
                     if (ID !== this.socket.id){
                         this.activity.collabCursor.createCursor(ID);
                     }
