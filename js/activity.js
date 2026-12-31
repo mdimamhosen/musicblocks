@@ -584,6 +584,9 @@ class Activity {
                 // Wait for the old blocks to be removed.
                 // eslint-disable-next-line no-unused-vars
                 const __listener = (event) => {
+                    // Another update may have finished loading since this one arrived
+                    // and set the flag back to true.
+                    this.blocks.isLocalUpdate = false;
                     this.blocks.loadNewBlocks(data);
                     this.stage.removeAllEventListeners("trashsignal");
                 };
